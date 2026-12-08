@@ -12,14 +12,12 @@ import fs from "node:fs";
 
 const { MGMT, MON_EMAIL, MON_PASS } = process.env;
 // Only projects whose backend still exists AND that MGMT can see. Deliberately
-// excluded: work / fieldsync / expense / wa / email / website (backends deleted
+// excluded: work / fieldsync / expense / wa / email / website / ats / event (backends deleted
 // — frontends stay live on purpose), and vendor / smb-connect
 // (different Supabase orgs, so they need their own MGMT token to provision).
 const APPS = [
   ["crm", "mlvgqudcwlkolsbighnn", "https://crm.in-sync.co.in"],
   ["globalcrm", "ejzjrvazegaxrhqizgaa", "https://globalcrm.in-sync.co.in"],
-  ["event", "gwfofzqrfpwojejjodgz", "https://event.in-sync.co.in"],
-  ["ats", "htdwkhtfdifwajdkkpul", "https://ats-6t2.pages.dev"],
   ["rmpl", "ufwvyybrctjpwipbveqe", "https://rmpl.in-sync.co.in"],
 ];
 const ROLE_PREF = ["platform_admin", "admin", "admin_tech", "leadership", "manager", "approver", "sales_agent", "agent"];
