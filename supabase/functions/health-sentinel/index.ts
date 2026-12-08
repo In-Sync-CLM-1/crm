@@ -53,8 +53,6 @@ const FROM = "In-Sync Health Sentinel <notifications@in-sync.co.in>";
 const META: Record<string, { name: string; dialer?: boolean; marketing?: boolean; bdOutreach?: boolean; jobMatch?: boolean; demoConfirm?: boolean; feedCheck?: boolean; web?: string | null }> = {
   mlvgqudcwlkolsbighnn: { name: "crm (core)", marketing: true, bdOutreach: true, jobMatch: true, web: "https://crm.in-sync.co.in" },
   ejzjrvazegaxrhqizgaa: { name: "globalcrm", dialer: true, demoConfirm: true, web: "https://globalcrm.in-sync.co.in" },
-  gwfofzqrfpwojejjodgz: { name: "event", web: "https://event.in-sync.co.in" },
-  htdwkhtfdifwajdkkpul: { name: "ats", web: "https://ats-6t2.pages.dev" },
   oygyrpjjwtwvrdvxjzbg: { name: "vendor", web: "https://vendor.in-sync.co.in" },
   sbplwrtlsbhwcvfvuxel: { name: "ticket", web: "https://ci.in-sync.co.in" },
   wdamzbyvsbergvxhefkl: { name: "smbconnect", feedCheck: true, web: "https://smbconnect.in" },
@@ -98,6 +96,11 @@ const PARKED: { name: string; ref: string; web: string; parkedOn: string }[] = [
   // field-sync parked again 2026-11-09 (no production data); schema kept as
   // the migrations in the field-sync repo. Its META + MODULE_MAP entries removed.
   { name: "field-sync", ref: "mcwmrzgtrcrpkxhjugkp", web: "https://field.in-sync.co.in", parkedOn: "2026-11-09" },
+  // ats + event parked 2026-12-08 (no real data; both already paused by Supabase
+  // for inactivity). Schemas kept as the migrations in their repos; their cron
+  // workers were deleted. META + MODULE_MAP entries removed.
+  { name: "ats", ref: "htdwkhtfdifwajdkkpul", web: "https://ats-6t2.pages.dev", parkedOn: "2026-12-08" },
+  { name: "event", ref: "gwfofzqrfpwojejjodgz", web: "https://event.in-sync.co.in", parkedOn: "2026-12-08" },
 ];
 
 type Status = "ok" | "fail" | "warn";
@@ -798,15 +801,6 @@ const MODULE_MAP: Record<string, ModSpec[]> = {
   // names, so no false reds — a red here means a table genuinely vanished).
   // (work-sync + fieldsync module maps removed 2026-07-10 — both PARKED, see
   // the PARKED registry above; recover from git history if re-provisioned.)
-  gwfofzqrfpwojejjodgz: tbl([ // event (event mgmt)
-    ["Events", "events"], ["Sessions", "sessions"], ["Session speakers", "session_speakers"], ["Speakers", "speakers"],
-    ["Registrations", "registrations"], ["Attendee schedules", "attendee_schedules"], ["Check-ins", "check_ins"],
-    ["Invitations", "invitations"], ["Badges", "badges"], ["Badge awards", "badge_awards"], ["Certificates", "certificates"],
-    ["Certificate templates", "certificate_templates"], ["Rewards", "rewards"], ["Reward claims", "reward_claims"],
-    ["Meeting bookings", "meeting_bookings"], ["Meeting requests", "meeting_requests"], ["Meeting slots", "meeting_slots"],
-    ["Sponsors", "sponsors"], ["Content library", "content_library"], ["Landing pages", "landing_pages"],
-    ["Engagement scores", "engagement_scores"], ["Billing accounts", "billing_accounts"], ["Users", "profiles"], ["Roles", "user_roles"],
-  ]),
   // (expense module map removed 2026-07-10 — PARKED, see the PARKED registry above.)
   oygyrpjjwtwvrdvxjzbg: tbl([ // vendor (vendor empanelment)
     ["Vendors", "vendors"], ["Vendor documents", "vendor_documents"], ["Verifications", "vendor_checks"],
@@ -828,16 +822,6 @@ const MODULE_MAP: Record<string, ModSpec[]> = {
     ["Messages", "messages"], ["Member invitations", "member_invitations"], ["Certifications", "certifications"],
     ["Skills", "skills"], ["Key functionaries", "key_functionaries"], ["Analytics events", "analytics_events"],
     ["Admin users", "admin_users"], ["Company admins", "company_admins"], ["Users", "profiles"],
-  ]),
-  htdwkhtfdifwajdkkpul: tbl([ // ats (applicant tracking)
-    ["Candidates", "candidates"], ["Candidate resumes", "candidate_resumes"], ["Jobs", "jobs"], ["Mandates", "mandates"],
-    ["Mandate candidates", "mandate_candidates"], ["Clients", "clients"], ["Pipeline stages", "pipeline_stages"],
-    ["Call logs", "call_logs"], ["Call dispositions", "call_dispositions"], ["Sites", "sites"],
-    ["Site coordinators", "site_coordinators"], ["Site headcount", "site_headcount_agreements"], ["General tasks", "general_tasks"],
-    ["Public applications", "public_job_applications"], ["Email templates", "email_templates"], ["SMS templates", "sms_templates"],
-    ["WhatsApp templates", "whatsapp_templates"], ["Teams", "teams"], ["Designations", "designations"],
-    ["Webhook connectors", "webhook_connectors"], ["Bulk import", "bulk_import_history"], ["Project teams", "project_team_members"],
-    ["Users", "profiles"], ["Roles", "user_roles"],
   ]),
   upnhhrhobvdmpfnldvgb: tbl([ // website (core marketing site)
     ["Blogs", "blogs"], ["Contacts", "contacts"], ["Demo requests", "demo_requests"], ["Events", "events"],
